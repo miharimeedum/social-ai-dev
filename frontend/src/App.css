@@ -1,0 +1,142 @@
+.App { text-align: center; }
+.App-logo { height: 40vmin; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .App-logo { animation: App-logo-spin infinite 20s linear; } }
+.App-header { background-color: #1F2937; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: calc(10px + 2vmin); color: white; }
+.App-link { color: #F97316; }
+@keyframes App-logo-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* --- Extracted Global Styles --- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --color-primary: #F8FAFC;
+  --color-secondary: #4B5563; /* Ash / Slate */
+  --color-accent: #F97316; /* Orange */
+  --color-highlight: #EA580C; /* Darker Orange */
+  --color-text: #1F2937; /* Dark Ash */
+  --color-text-muted: #6B7280;
+  
+  /* Corporate Glass/Card Effects - Light */
+  --glass-bg: rgba(255, 255, 255, 0.95);
+  --glass-border: rgba(15, 23, 42, 0.08);
+  --glass-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --input-bg: #FFFFFF;
+}
+
+.dark-theme {
+  --color-primary: #0F172A;
+  --color-secondary: #9CA3AF;
+  --color-accent: #F97316;
+  --color-highlight: #EA580C;
+  --color-text: #F8FAFC;
+  --color-text-muted: #9CA3AF;
+  
+  /* Corporate Glass/Card Effects - Dark */
+  --glass-bg: rgba(30, 41, 59, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+  --input-bg: rgba(15, 23, 42, 0.6);
+}
+
+body { 
+  font-family: 'Montserrat', sans-serif; 
+  margin: 0; 
+  padding: 0; 
+  color: var(--color-text); 
+  background-color: var(--color-primary);
+}
+
+h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; }
+
+/* ======================================================================== */
+
+.app-theme .bg-white,
+.app-theme .bg-slate-50,
+.app-theme .bg-slate-100,
+.app-theme header,
+.app-theme .bg-orange-50,
+.app-theme .bg-gray-50 {
+  background-color: var(--glass-bg) !important;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-color: var(--glass-border) !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+
+.app-theme h2, .app-theme h3, .app-theme h4,
+.app-theme .text-slate-800, .app-theme .text-slate-700,
+.app-theme .text-gray-900, .app-theme .text-gray-800 { color: var(--color-text) !important; }
+
+.app-theme .text-slate-600, .app-theme .text-slate-500, .app-theme .text-slate-400 { color: var(--color-text-muted) !important; }
+
+/* Corporate Buttons - Solid & Sharp */
+.app-theme .bg-orange-600,
+.app-theme .bg-orange-500 {
+  background: var(--color-accent) !important;
+  color: #FFFFFF !important;
+  border: 1px solid var(--color-highlight) !important;
+  box-shadow: 0 2px 4px rgba(249, 115, 22, 0.15) !important;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease;
+}
+
+.app-theme .bg-orange-600:hover,
+.app-theme .bg-orange-500:hover {
+  background: var(--color-highlight) !important;
+  box-shadow: 0 4px 6px rgba(249, 115, 22, 0.25) !important;
+  transform: translateY(-1px);
+}
+
+.app-theme .bg-gray-600,
+.app-theme .bg-slate-800 {
+  background: var(--color-secondary) !important;
+  color: #FFFFFF !important;
+  border: 1px solid #374151 !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.2s ease;
+}
+
+.app-theme .bg-gray-600:hover,
+.app-theme .bg-slate-800:hover {
+  background: #374151 !important;
+  transform: translateY(-1px);
+}
+
+/* Crisp Corporate Inputs */
+.app-theme input,
+.app-theme select,
+.app-theme textarea {
+  background-color: var(--input-bg) !important;
+  color: var(--color-text) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 0.5rem !important; /* Sharp corners */
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.app-theme input:focus,
+.app-theme select:focus,
+.app-theme textarea:focus {
+  border-color: var(--color-accent) !important;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15) !important;
+  outline: none;
+}
+
+.app-theme .recharts-default-tooltip {
+  background-color: var(--glass-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 8px !important;
+  color: var(--color-text) !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+.app-theme .recharts-text { fill: var(--color-text-muted) !important; }
+
+/* Remove distracting pulse animations for corporate feel */
+.animate-pulse-glow { animation: none !important; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background-color: white !important; }
+  .app-theme .bg-white { background-color: white !important; box-shadow: none !important; border: 1px solid #e2e8f0 !important; }
+}
